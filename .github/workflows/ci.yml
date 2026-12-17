@@ -253,7 +253,10 @@ jobs:
     name: CI Gate
     needs: [build-and-test, mobile-emulator-matrix, wear-emulator-matrix]
     if: ${{ always() }}
-    permissions: {}
+    permissions: {
+      actions: read,
+      contents: read
+    }
     uses: Haxrox/HaxGHA/.github/workflows/reuse-ci-gate.yml@ci-gate-v1
     with:
       job-results: ${{ toJSON(needs) }}
